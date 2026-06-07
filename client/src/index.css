@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-dark text-slate-100 font-sans antialiased min-h-screen;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl font-medium transition-all duration-200 outline-none;
+  }
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-primary-dark text-white shadow-lg shadow-primary/30 hover:-translate-y-0.5 hover:shadow-primary/40 active:translate-y-0;
+  }
+  .btn-outline {
+    @apply border border-primary/30 text-primary-light hover:bg-primary/10;
+  }
+  .card {
+    @apply bg-surface/70 backdrop-blur-xl border border-white/5 rounded-2xl p-6 shadow-xl transition-all duration-300;
+  }
+  .form-input {
+    @apply w-full px-4 py-3 bg-dark/60 border border-white/10 rounded-xl text-slate-100 placeholder-slate-500 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all;
+  }
+  .form-label {
+    @apply block mb-2 text-sm font-medium text-slate-400;
+  }
+}
+
+/* Micro-animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
