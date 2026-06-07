@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Check, Receipt, PieChart, Coins } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 
 const AddExpense = () => {
   const { id } = useParams();
@@ -23,7 +24,7 @@ const AddExpense = () => {
   useEffect(() => {
     const fetchGroup = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/groups/${id}`, {
+        const { data } = await axios.get(`${API_URL}/groups/${id}`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         setGroup(data);
@@ -82,7 +83,7 @@ const AddExpense = () => {
       : [];
 
     try {
-      await axios.post('http://localhost:5000/api/expenses', {
+      await axios.post(`${API_URL}/expenses`, {
         title,
         amount: totalExpenseAmount,
         paidBy,

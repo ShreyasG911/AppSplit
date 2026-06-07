@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, DollarSign, RefreshCcw } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 
 const Settlement = () => {
   const { id } = useParams();
@@ -19,10 +20,10 @@ const Settlement = () => {
       try {
         const config = { headers: { Authorization: `Bearer ${user.token}` } };
         
-        const groupRes = await axios.get(`http://localhost:5000/api/groups/${id}`, config);
+        const groupRes = await axios.get(`${API_URL}/groups/${id}`, config);
         setGroup(groupRes.data);
 
-        const balRes = await axios.get(`http://localhost:5000/api/groups/${id}/balances`, config);
+        const balRes = await axios.get(`${API_URL}/groups/${id}/balances`, config);
         // Filter balances to only show those where the current user owes money
         const myDebts = balRes.data.filter(b => b.from === user._id);
         setBalances(myDebts);
@@ -45,7 +46,7 @@ const Settlement = () => {
 
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/settlements', {
+      await axios.post(`${API_URL}/settlements`, {
         toUser,
         amount: Number(amount),
         groupId: id

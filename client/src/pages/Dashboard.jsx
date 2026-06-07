@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { LogOut, Users, PlusCircle, Receipt, ArrowUpRight, ArrowDownRight, ChevronRight } from 'lucide-react';
 import axios from 'axios';
 import BottomNav from '../components/BottomNav';
+import { API_URL } from '../config/api';
 
 const Dashboard = () => {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ const Dashboard = () => {
 
   const fetchData = async () => {
     try {
-      const { data: groupsData } = await axios.get('http://localhost:5000/api/groups', {
+      const { data: groupsData } = await axios.get(`${API_URL}/groups`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setGroups(groupsData);
@@ -27,7 +28,7 @@ const Dashboard = () => {
       let receivable = 0;
       
       await Promise.all(groupsData.map(async (group) => {
-        const { data: balances } = await axios.get(`http://localhost:5000/api/groups/${group._id}/balances`, {
+        const { data: balances } = await axios.get(`${API_URL}/groups/${group._id}/balances`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         
@@ -60,7 +61,7 @@ const Dashboard = () => {
     if (!newGroupName) return;
     setCreatingGroup(true);
     try {
-      await axios.post('http://localhost:5000/api/groups', { name: newGroupName }, {
+      await axios.post(`${API_URL}/groups`, { name: newGroupName }, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setNewGroupName('');

@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Users, UserPlus } from 'lucide-react';
 import BottomNav from '../components/BottomNav';
+import { API_URL } from '../config/api';
 
 const Friends = () => {
   const navigate = useNavigate();
@@ -17,13 +18,13 @@ const Friends = () => {
   const fetchFriendsData = async () => {
     try {
       // 1. Fetch explicit friends list
-      const { data: explicitFriends } = await axios.get('http://localhost:5000/api/users/friends', {
+      const { data: explicitFriends } = await axios.get(`${API_URL}/users/friends`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setFriends(explicitFriends);
 
       // 2. Fetch all groups and calculate balances
-      const { data: groupsData } = await axios.get('http://localhost:5000/api/groups', {
+      const { data: groupsData } = await axios.get(`${API_URL}/groups`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
 
@@ -36,7 +37,7 @@ const Friends = () => {
 
       // Aggregate balances across all groups
       await Promise.all(groupsData.map(async (group) => {
-        const { data: groupBalances } = await axios.get(`http://localhost:5000/api/groups/${group._id}/balances`, {
+        const { data: groupBalances } = await axios.get(`${API_URL}/groups/${group._id}/balances`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         
@@ -77,7 +78,7 @@ const Friends = () => {
     if (!newFriend) return;
     setAdding(true);
     try {
-      await axios.post('http://localhost:5000/api/users/friends', { identifier: newFriend }, {
+      await axios.post(`${API_URL}/users/friends`, { identifier: newFriend }, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setNewFriend('');

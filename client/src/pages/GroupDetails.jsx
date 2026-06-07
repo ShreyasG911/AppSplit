@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import { ArrowLeft, Plus, DollarSign, Users, Receipt, User } from 'lucide-react';
 import axios from 'axios';
+import { API_URL } from '../config/api';
 
 const GroupDetails = () => {
   const { id } = useParams();
@@ -24,19 +25,19 @@ const GroupDetails = () => {
         const config = { headers: { Authorization: `Bearer ${user.token}` } };
         
         // Fetch Group Info
-        const groupRes = await axios.get(`http://localhost:5000/api/groups/${id}`, config);
+        const groupRes = await axios.get(`${API_URL}/groups/${id}`, config);
         setGroup(groupRes.data);
 
         // Fetch Expenses
-        const expRes = await axios.get(`http://localhost:5000/api/expenses/group/${id}`, config);
+        const expRes = await axios.get(`${API_URL}/expenses/group/${id}`, config);
         setExpenses(expRes.data);
 
         // Fetch Balances
-        const balRes = await axios.get(`http://localhost:5000/api/groups/${id}/balances`, config);
+        const balRes = await axios.get(`${API_URL}/groups/${id}/balances`, config);
         setBalances(balRes.data);
 
         // Fetch Explicit Friends
-        const friendRes = await axios.get(`http://localhost:5000/api/users/friends`, config);
+        const friendRes = await axios.get(`${API_URL}/users/friends`, config);
         setFriends(friendRes.data);
 
       } catch (error) {
@@ -57,7 +58,7 @@ const GroupDetails = () => {
       const isPhone = /^\d+$/.test(target);
       const payload = isPhone ? { phoneNumber: target } : { username: target };
       
-      const { data } = await axios.put(`http://localhost:5000/api/groups/${id}/members`, payload, {
+      const { data } = await axios.put(`${API_URL}/groups/${id}/members`, payload, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       
@@ -76,7 +77,7 @@ const GroupDetails = () => {
     
     setDeleting(true);
     try {
-      await axios.delete(`http://localhost:5000/api/groups/${id}`, {
+      await axios.delete(`${API_URL}/groups/${id}`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       alert('Group deleted successfully.');

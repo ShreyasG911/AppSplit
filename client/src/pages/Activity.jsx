@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Activity as ActivityIcon, Receipt, DollarSign } from 'lucide-react';
 import BottomNav from '../components/BottomNav';
+import { API_URL } from '../config/api';
 
 const Activity = () => {
   const navigate = useNavigate();
@@ -19,7 +20,7 @@ const Activity = () => {
 
     const fetchActivityData = async () => {
       try {
-        const { data: groupsData } = await axios.get('http://localhost:5000/api/groups', {
+        const { data: groupsData } = await axios.get(`${API_URL}/groups`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
 
@@ -30,7 +31,7 @@ const Activity = () => {
           // Note: In an MVP without a unified endpoint, we fetch expenses for each group.
           // Since we don't have a direct /api/settlements/group/:id endpoint natively exposed without modifying backend,
           // we'll just stick to Expenses for the activity feed for now to keep it lightweight.
-          const { data: expenses } = await axios.get(`http://localhost:5000/api/expenses/group/${group._id}`, {
+          const { data: expenses } = await axios.get(`${API_URL}/expenses/group/${group._id}`, {
             headers: { Authorization: `Bearer ${user.token}` }
           });
           

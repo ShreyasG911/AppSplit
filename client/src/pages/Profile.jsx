@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { User, LogOut, Check, Edit2, X } from 'lucide-react';
 import BottomNav from '../components/BottomNav';
+import { API_URL } from '../config/api';
 
 const Profile = () => {
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ const Profile = () => {
       const payload = { name, username };
       if (password) payload.password = password;
 
-      const { data } = await axios.put('http://localhost:5000/api/auth/profile', payload, {
+      const { data } = await axios.put(`${API_URL}/auth/profile`, payload, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
 
